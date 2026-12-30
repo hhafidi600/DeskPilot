@@ -1,4 +1,4 @@
-# LocalDrop
+# DeskPilot
 Control your computer from your phone over local Wi-Fi. Built for Windows.
 
 ## Install
