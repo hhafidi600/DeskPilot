@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d1d">
+  <title>DeskPilot</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div>
+     <strong class="brand">DeskPilot</strong>
+     <small class="slogan">Your computer, in your hand.</small>
+   </div>
+    <span id="status" class="status" role="status">Connecting</span>
+  </header>
+
+  <main id="desktop" hidden>
+    <section class="panel pair">
+      <h1>Pair your phone</h1>
+      <p>Join the same Wi-Fi, then scan this code with your camera.</p>
+      <img id="qr" alt="Pairing QR code" width="220" height="220">
+      <p id="expiry" class="muted"></p>
+      <code id="url"></code>
+    </section>
+    <div>
+      <section id="request" class="panel request" hidden>
+        <h2>Allow this device?</h2>
+        <p><span id="requester"></span> wants to control your mouse and keyboard.</p>
+        <button id="approve" class="primary">Allow</button>
+        <button id="reject">Deny</button>
+      </section>
+      <section class="panel">
+        <h2>Connected device</h2>
+        <p id="device">No phone connected</p>
+        <button id="hostDisconnect" disabled>Disconnect</button>
+      </section>
+      <section class="panel">
+        <h2>Before you start</h2>
+        <p>Keyboard and slide commands go to the window in front. Click the app you want to control first.</p>
+        <p id="agentWarning" class="warning" hidden>Mouse and keyboard control is unavailable. Check the server terminal.</p>
+      </section>
+    </div>
+  </main>
+
+  <main id="mobile" hidden>
+    <p id="notice" class="panel">Connecting to your computer…</p>
+    <div id="controls" hidden>
+      <section data-tab="touch">
+        <div id="pad" aria-label="Touchpad"><span>Tap to click. Two fingers to scroll or right-click.</span></div>
+        <div class="row">
+          <button data-click="left">Left click</button>
+          <button data-click="right">Right click</button>
+        </div>
+      </section>
+
+      <section data-tab="media" hidden>
+        <div class="row transport">
+          <button data-media="prev">Previous</button>
+          <button data-media="playpause" class="primary round">Play / pause</button>
+          <button data-media="next">Next</button>
+        </div>
+        <div class="row">
+          <button data-media="voldown">Volume −</button>
+          <button data-media="mute">Mute</button>
+          <button data-media="volup">Volume +</button>
+        </div>
+      </section>
+
+      <section data-tab="slides" hidden>
+        <button data-slide="next" class="primary huge">Next slide</button>
+        <button data-slide="prev" class="big">Previous slide</button>
+        <div class="row">
+          <button data-slide="start">Start (F5)</button>
+          <button data-slide="end">End show</button>
+        </div>
+      </section>
+
+      <section data-tab="keys" hidden>
+        <textarea id="text" rows="3" maxlength="500" placeholder="Type here, then send" aria-label="Text to send"></textarea>
+        <button id="sendText" class="primary">Send text</button>
+        <div class="grid">
+          <button data-key="escape">Esc</button><button data-key="tab">Tab</button>
+          <button data-key="backspace">Backspace</button><button data-key="enter">Enter</button>
+          <button data-key="up">Up</button><button data-key="space">Space</button>
+          <button data-key="left">Left</button><button data-key="down">Down</button>
+          <button data-key="right">Right</button>
+        </div>
+      </section>
+
+      <button id="phoneDisconnect" class="quiet">Disconnect this phone</button>
+      <nav>
+        <button data-go="touch" aria-current="page">Touchpad</button>
+        <button data-go="media">Media</button>
+        <button data-go="slides">Slides</button>
+        <button data-go="keys">Keyboard</button>
+      </nav>
+    </div>
+  </main>
+
+  <script src="js/connection.js"></script>
+  <script src="js/touchpad.js"></script>
+  <script src="js/remote.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
