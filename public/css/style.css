@@ -1,0 +1,76 @@
+:root { color-scheme: dark; --bg:#0c0d1d; --surface:#15172e; --line:#2a2d52; --text:#eef0ff; --muted:#9a9ec6; --blue:#4f7cff; --violet:#8b5cf6; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body { background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; min-height: 100dvh; padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); }
+
+header { display: flex; justify-content: space-between; align-items: center; max-width: 920px; margin: auto; padding: 18px 0; }
+.brand { font-size: 1.25rem; letter-spacing: -.02em; }
+.status { color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #f2b84b; }
+.status.on::before { background: #48d597; box-shadow: 0 0 10px #48d597; }
+
+h1 { font-size: 2rem; letter-spacing: -.03em; line-height: 1.2; }
+
+ h2 { font-size: 1.1rem; margin-bottom: 4px; }
+
+ p { margin-bottom: 12px; }
+
+ .muted, .pair > p { color: var(--muted); }
+.warning { color: #f2b84b; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; margin-bottom: 16px; }
+#desktop { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; max-width: 920px; margin: auto; align-items: start; }
+.pair { text-align: center; }
+#qr { background: #fff; border-radius: 14px; padding: 8px; }
+code { display: block; color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; user-select: all; }
+.request { border-color: var(--violet); animation: appear .25s ease-out; }
+@keyframes appear { from { opacity: 0; transform: scale(.96); } }
+
+button { font: inherit; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; min-height: 52px; cursor: pointer; touch-action: manipulation; user-select: none; transition: transform .1s, background .2s, border-color .2s; }
+
+button:hover { border-color: var(--blue); }
+
+button:active { transform: scale(.96); }
+
+button:disabled { opacity: .4; cursor: default; }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.primary { background: linear-gradient(135deg, var(--blue), var(--violet)); border: 0; }
+#mobile { max-width: 520px; margin: auto; padding-bottom: 96px; }
+#mobile section { display: flex; flex-direction: column; gap: 12px; animation: appear .2s ease-out; }
+.row { display: flex; gap: 10px; align-items: center; }
+.row > button { flex: 1; }
+#pad { height: 55dvh; min-height: 260px; border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 0, #262458, var(--surface) 70%); display: flex; align-items: end; justify-content: center; padding: 16px; touch-action: none; user-select: none; -webkit-user-select: none; color: var(--muted); font-size: .8rem; text-align: center; }
+#pad:active { border-color: var(--violet); }
+.transport { margin: 32px 0; }
+.round { aspect-ratio: 1; border-radius: 50%; }
+.huge { height: 36dvh; font-size: 1.6rem; border-radius: 28px; }
+.big { height: 14dvh; }
+
+textarea { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; resize: vertical; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid button { padding: 8px 4px; }
+.quiet { display: block; margin: 20px auto; background: none; border: 0; color: var(--muted); }
+
+nav { position: fixed; inset: auto 0 0; display: flex; gap: 4px; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+
+nav button { flex: 1; padding: 6px; background: none; border: 0; color: var(--muted); }
+
+nav button[aria-current] { background: var(--surface); color: var(--text); box-shadow: inset 0 -2px var(--violet); }
+
+@media (max-width: 700px) { #desktop { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.brand, .slogan { display: block; }
+.slogan {
+  width: fit-content;
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  background: linear-gradient(90deg, #4f7cff, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
