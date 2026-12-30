@@ -1,4 +1,6 @@
-<img src="logo.png" alt="DeskPilot" width="120">
+<p align="center">
+  <img width="120" alt="DeskPilot" src="https://github.com/user-attachments/assets/a275158b-2d7c-45fe-a4eb-777e6fa59de9" />
+</p>
 
 # DeskPilot
 **Your computer, in your hand.**
