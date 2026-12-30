@@ -1,0 +1,13 @@
+{
+  "name": "localdrop",
+  "version": "1.0.0",
+  "description": "Control your computer from your phone over local Wi-Fi",
+  "main": "server/server.js",
+  "scripts": { "start": "node server/server.js" },
+  "dependencies": {
+    "@jitsi/robotjs": "^0.6.13",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}
